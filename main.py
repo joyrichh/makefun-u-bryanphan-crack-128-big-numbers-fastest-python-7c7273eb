@@ -33,7 +33,8 @@ def _primes_upto(limit):
     sieve[0:2] = b"\x00\x00"
     for i in range(2, isqrt(limit) + 1):
         if sieve[i]:
-            sieve[i * i :: i] = b"\x00" * len(sieve[i * i :: i])
+            start = i * i
+            sieve[start::i] = b"\x00" * ((limit - start) // i + 1)
     return [i for i in range(limit + 1) if sieve[i]]
 
 
